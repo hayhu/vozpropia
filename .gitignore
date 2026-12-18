@@ -1,0 +1,21 @@
+# Motor VoiceStudio (se clona con install.ps1 en un commit fijado)
+engine/
+
+# Datos locales: consentimientos, voces, audios
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+web/dist/
+
+# Varios
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

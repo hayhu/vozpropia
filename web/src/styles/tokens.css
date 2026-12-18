@@ -1,0 +1,54 @@
+/* VozPropia design tokens: calm "recording studio" dark theme. */
+:root {
+  color-scheme: dark;
+
+  --bg: #121214;
+  --surface: #18181b;
+  --surface-2: #1f1f23;
+  --surface-3: #27272c;
+  --border: #2e2e34;
+  --border-strong: #3d3d45;
+
+  --text: #ecebe8;
+  --text-muted: #a8a6a1; /* 7.6:1 on --bg */
+  --text-faint: #8a8883; /* 5.3:1 on --bg */
+
+  --accent: #f2994a; /* warm amber-coral, used sparingly */
+  --accent-hover: #f6ad6a;
+  --accent-ink: #1d1208; /* text on accent: 9:1 */
+  --accent-soft: rgb(242 153 74 / 0.14);
+  --accent-line: rgb(242 153 74 / 0.45);
+
+  --ok: #5cc395;
+  --ok-soft: rgb(92 195 149 / 0.13);
+  --warn: #e8c15a;
+  --warn-soft: rgb(232 193 90 / 0.13);
+  --bad: #f07272;
+  --bad-soft: rgb(240 114 114 / 0.13);
+  --info: #8fb3f0;
+  --info-soft: rgb(143 179 240 / 0.12);
+
+  --wave-dim: #4a4743;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', Consolas, monospace;
+
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --content-width: 1120px;
+}
