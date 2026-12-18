@@ -439,7 +439,9 @@ export function NewVoiceWizard() {
                         : ''}
                     {asrReady
                       ? 'Puedes dejarla vacía y el motor la transcribirá al guardar, o pulsar «Transcribir automáticamente» para revisarla antes.'
-                      : 'OmniVoice necesita el texto exacto de la muestra para clonar la voz, y este equipo aún no tiene transcripción automática: escríbela palabra por palabra.'}
+                      : asr.state === 'checking'
+                        ? 'OmniVoice necesita el texto exacto de la muestra. Comprobando si este equipo puede transcribirla automáticamente…'
+                        : 'OmniVoice necesita el texto exacto de la muestra para clonar la voz, y este equipo aún no tiene transcripción automática: escríbela palabra por palabra.'}
                   </p>
                   {showDetailErrors && transcriptMissing ? (
                     <p className="form-error" role="alert">

@@ -24,7 +24,7 @@ Todo se ejecuta en local. Si hay GPU NVIDIA se usa (incluidas GTX 10xx/Pascal); 
 ## Instalación
 
 ```powershell
-git clone https://github.com/<tu-usuario>/vozpropia.git
+git clone https://github.com/hayhu/vozpropia.git
 cd vozpropia
 .\install.ps1          # añade -Cpu para forzar CPU
 ```
@@ -39,7 +39,19 @@ prepara su entorno Python (elige PyTorch CUDA, cu126 en GPUs Pascal, o CPU), ins
 .\stop.ps1             # para ambos
 ```
 
-La primera vez la app te pedirá **descargar el modelo OmniVoice (2,4 GB)** y **aceptar su licencia**.
+La primera vez la app te pedirá **descargar el modelo OmniVoice (~3 GB)** y **aceptar su licencia**.
+Opcionalmente, al crear una voz te ofrecerá la **transcripción automática** (Whisper large-v3-turbo, 1,6 GB, MIT)
+y, en el Estudio, el **traductor local** NLLB-200 (2,4 GB, CC-BY-NC) para escribir en español y generar en otro idioma.
+
+### Tu voz en cualquier idioma
+
+Graba tu voz en español una vez; en el Estudio elige cualquiera de los **~650 idiomas** del modelo como
+*idioma de salida*. La voz conserva tu timbre (con tu acento). Si no sabes escribir en ese idioma, usa
+*"Escribir en español y traducir"*.
+
+### Rendimiento de referencia (GTX 1060 6 GB)
+
+Primera locución ~45 s (carga del modelo); después ~6 s por frase. Detalles en [docs/QA.md](docs/QA.md).
 
 ## Arquitectura
 
