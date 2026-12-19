@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #121214; overflow: hidden; font-family: 'Archivo Black', sans-serif; color: #ecebe8; }
+    #ou-h { position: absolute; left: 150px; top: 110px; font-size: 120px; line-height: 1; letter-spacing: -0.02em; }
+    #ou-h small { display: block; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 42px; color: #a8a6a1; margin-top: 24px; letter-spacing: 0; }
+    .ou-col { position: absolute; top: 380px; width: 720px; }
+    #ou-a { left: 150px; } #ou-b { left: 1040px; }
+    .ou-n { font-size: 116px; line-height: 1; color: #f2994a; letter-spacing: -0.03em; white-space: nowrap; }
+    .ou-l { font-size: 60px; line-height: 1.1; margin-top: 24px; }
+    .ou-d { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 36px; line-height: 1.4; color: #a8a6a1; margin-top: 18px; }
+    #ou-rule { position: absolute; left: 950px; top: 380px; width: 4px; height: 470px; background: #2e2e34; transform-origin: 50% 0; }
+    #ou-f { position: absolute; left: 150px; top: 935px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 40px; color: #ecebe8; }
+    #ou-f b { color: #f2994a; }
+  </style>
+  <div id="root" data-hold data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="ou-h">Cómo se hizo<small>Producto, app y vídeo hechos por Claude en una sola sesión</small></div>
+    <div id="ou-rule"></div>
+    <div class="ou-col" id="ou-a">
+      <div class="ou-n" id="ou-ta">1 h 10 min</div>
+      <div class="ou-l">La app VozPropia</div>
+      <div class="ou-d">Producto y diseño · interfaz web y servidor local · revisión de seguridad · pruebas reales en GPU</div>
+    </div>
+    <div class="ou-col" id="ou-b">
+      <div class="ou-n" id="ou-tb">≈ 1 hora</div>
+      <div class="ou-l">Este vídeo</div>
+      <div class="ou-d">Guion · voz del narrador creada con VozPropia · capturas reales · medición sin GPU · montaje</div>
+    </div>
+    <div id="ou-f">Claude <b>+</b> subagentes · un PC normal · sin escribir código a mano</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true })
+      tl.fromTo('#ou-h', { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' }, 0.25)
+      tl.fromTo('#ou-rule', { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: 'power3.out' }, 0.9)
+      tl.fromTo('#ou-a .ou-n', { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out' }, 1.1)
+      tl.fromTo('#ou-a .ou-l, #ou-a .ou-d', { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.15 }, 1.4)
+      tl.fromTo('#ou-b .ou-n', { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out' }, 3.2)
+      tl.fromTo('#ou-b .ou-l, #ou-b .ou-d', { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.15 }, 3.5)
+      tl.fromTo('#ou-f', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.6)
+      tl.to('#ou-h, #ou-rule, .ou-col, #ou-f', { opacity: 0, duration: 0.6, ease: 'power2.in' }, 14.2)
+      window.__timelines['outro'] = tl
+    })()
+  </script>
+</template>

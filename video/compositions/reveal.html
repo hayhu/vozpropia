@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #121214; overflow: hidden; font-family: 'Archivo Black', sans-serif; color: #1d1208; }
+    #rv-flood { position: absolute; inset: 0; background: #f2994a; }
+    #rv-brand { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #rv-logo { position: absolute; left: 230px; top: 340px; width: 400px; height: 400px; }
+    .rv-bar { position: absolute; width: 56px; border-radius: 28px; background: #1d1208; transform-origin: 50% 50%; }
+    #rv-word { position: absolute; left: 690px; top: 420px; font-size: 196px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+    #rv-word span { display: inline-block; }
+    #rv-kick { position: absolute; left: 150px; top: 150px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 68px; }
+    #rv-num { position: absolute; left: 140px; top: 270px; font-size: 420px; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    #rv-unit { position: absolute; left: 1060px; top: 330px; font-size: 150px; line-height: 1; }
+    #rv-unit small { display: block; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 56px; margin-top: 22px; }
+    #rv-own { position: absolute; left: 150px; top: 808px; font-size: 100px; line-height: 1; white-space: nowrap; color: #ecebe8; }
+    #rv-own-bg { position: absolute; left: 0; top: 760px; width: 1920px; height: 210px; background: #1d1208; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="rv-flood"></div>
+    <div id="rv-brand">
+      <div id="rv-logo">
+        <i class="rv-bar" id="rv-b1" style="left:20px;top:140px;height:120px"></i>
+        <i class="rv-bar" id="rv-b2" style="left:120px;top:60px;height:280px"></i>
+        <i class="rv-bar" id="rv-b3" style="left:220px;top:0px;height:400px"></i>
+        <i class="rv-bar" id="rv-b4" style="left:320px;top:100px;height:200px"></i>
+      </div>
+      <div id="rv-word"><span>V</span><span>o</span><span>z</span><span>P</span><span>r</span><span>o</span><span>p</span><span>i</span><span>a</span></div>
+    </div>
+    <div id="rv-kick">Clona tu voz en español y hazla hablar en…</div>
+    <div id="rv-num">0</div>
+    <div id="rv-unit">idiomas<small>más de 600, con la misma voz</small></div>
+    <div id="rv-own-bg"></div>
+    <div id="rv-own">Todo en tu propio ordenador.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true })
+      const T = window.RV_T || { brand: 0.3, kick: 2.3, num: 3.4, own: 6.1 }
+      // colour flood opens from the centre line the tension scene collapsed into
+      tl.fromTo('#rv-flood', { clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: 0.4, ease: 'power3.out' }, 0)
+      // the four logo bars rise like a voice meter, then settle (spring ~0.6 damping)
+      ;['#rv-b1', '#rv-b2', '#rv-b3', '#rv-b4'].forEach((id, i) => {
+        tl.fromTo(id, { scaleY: 0.05 }, { scaleY: 1, duration: 0.7, ease: 'elastic.out(1, 0.55)' }, T.brand + 0.05 * i)
+      })
+      tl.fromTo('#rv-word span', { opacity: 0.15, filter: 'blur(6px)', y: 30 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.3, ease: 'expo.out', stagger: 0.05 }, T.brand + 0.25)
+      // brand leaves upward as one move
+      tl.to('#rv-brand', { y: -700, opacity: 0, filter: 'blur(16px)', duration: 0.4, ease: 'power3.in' }, T.kick - 0.35)
+      tl.fromTo('#rv-kick', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }, T.kick)
+      // counter rolls to 658
+      const n = { v: 0 }
+      const numEl = document.getElementById('rv-num')
+      tl.fromTo('#rv-num', { opacity: 0, scale: 1.25, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out' }, T.num)
+      tl.fromTo(n, { v: 0 }, { v: 658, duration: 1.6, ease: 'power3.out', onUpdate() { numEl.textContent = Math.round(n.v) } }, T.num)
+      tl.fromTo('#rv-unit', { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, T.num + 0.5)
+      // "Todo en tu propio ordenador." on an ink band that wipes in
+      tl.fromTo('#rv-own-bg', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power3.out' }, T.own - 0.15)
+      tl.fromTo('#rv-own', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }, T.own)
+      // exit: zoom through the band into the app
+      tl.to('#rv-flood, #rv-kick, #rv-num, #rv-unit, #rv-own-bg, #rv-own', { opacity: 0, duration: 0.2, ease: 'power3.in' }, 7.85)
+      window.__timelines['reveal'] = tl
+    })()
+  </script>
+</template>

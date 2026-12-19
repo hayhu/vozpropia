@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #121214; overflow: hidden; font-family: 'Archivo Black', sans-serif; }
+    #hk-flood { position: absolute; inset: 0; background: #f2994a; }
+    #hk-cv { position: absolute; left: 0; top: 700px; width: 1920px; height: 340px; }
+    .hk-g { position: absolute; left: 150px; top: 250px; font-size: 290px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+    .hk-g span { display: block; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 52px; letter-spacing: 0; margin-bottom: 18px; }
+    .hk-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 250px; }
+    .hk-light { color: #ecebe8; } .hk-light span { color: #f2994a; }
+    .hk-ink { color: #1d1208; } .hk-ink span { color: #1d1208; }
+    .hk-amber { color: #f2994a; } .hk-amber span { color: #ecebe8; }
+    #hk-same { position: absolute; left: 150px; top: 150px; color: #ecebe8; }
+    .hk-l1 { font-size: 200px; line-height: 1.02; letter-spacing: -0.02em; }
+    .hk-l2 { font-size: 104px; line-height: 1.15; margin-top: 26px; white-space: nowrap; }
+    .hk-w { display: inline-block; position: relative; margin-right: 34px; }
+    .hk-strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 14px; background: #f07272; border-radius: 7px; transform-origin: 0 50%; }
+    .hk-acc { color: #f2994a; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hk-flood"></div>
+    <canvas id="hk-cv" width="1920" height="340"></canvas>
+    <div id="hk-g1" class="hk-g hk-amber"><span>en español</span>Hola.</div>
+    <div id="hk-g2" class="hk-g hk-ink"><span>en inglés</span>Hello.</div>
+    <div id="hk-g3" class="hk-g hk-light"><span>en francés</span>Bonjour!</div>
+    <div id="hk-g4" class="hk-g hk-ink"><span>en japonés</span><b class="hk-jp">こんにちは</b></div>
+    <div id="hk-g5" class="hk-g hk-light"><span>en alemán</span>Guten Tag!</div>
+    <div id="hk-same">
+      <div class="hk-l1"><span class="hk-w" id="hk-s1">La</span><span class="hk-w" id="hk-s2">misma</span><span class="hk-w hk-acc" id="hk-s3">voz.</span></div>
+      <div class="hk-l2"><span class="hk-w" id="hk-s4">Sin estudio.<i class="hk-strike" id="hk-x1"></i></span><span class="hk-w" id="hk-s5">Sin nube.<i class="hk-strike" id="hk-x2"></i></span></div>
+      <div class="hk-l2"><span class="hk-w" id="hk-s6">Solo</span><span class="hk-w" id="hk-s7">un</span><span class="hk-w hk-acc" id="hk-s8">ordenador</span><span class="hk-w hk-acc" id="hk-s9">normal.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const OFF = 0 // host start on the film timeline
+      const tl = gsap.timeline({ paused: true })
+      const G = [0.4, 1.9, 3.4, 4.8, 6.6] // greeting voice starts
+      const ids = ['#hk-g1', '#hk-g2', '#hk-g3', '#hk-g4', '#hk-g5']
+      gsap.set(ids.join(','), { opacity: 0 })
+      gsap.set('#hk-same .hk-w', { opacity: 0 })
+      gsap.set('.hk-strike', { scaleX: 0 })
+      gsap.set('#hk-flood', { clipPath: 'inset(0 0 0 100%)' })
+      ids.forEach((id, i) => {
+        tl.fromTo(id, { opacity: 0, x: i ? 280 : 0, filter: 'blur(18px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: i ? 0.38 : 0.5, ease: 'expo.out' }, G[i] - 0.12)
+        const out = i < 4 ? G[i + 1] - 0.34 : 8.1
+        tl.to(id, { opacity: 0, x: -300, filter: 'blur(18px)', duration: 0.22, ease: 'power3.in' }, out)
+      })
+      // amber floods behind "Hello" and "こんにちは": a wipe from the right, carried off to the left
+      ;[[G[1], G[2]], [G[3], G[4]]].forEach(([a, b]) => {
+        tl.fromTo('#hk-flood', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.3, ease: 'power3.out', immediateRender: false }, a - 0.32)
+        tl.fromTo('#hk-flood', { clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 100% 0 0)', duration: 0.26, ease: 'power3.in', immediateRender: false }, b - 0.36)
+      })
+      // "La misma voz. Sin estudio. Sin nube. Solo un ordenador normal."
+      const W = [8.58, 8.68, 8.9, 9.26, 9.82, 10.48, 10.7, 10.82, 11.26]
+      for (let i = 0; i < 9; i++) {
+        tl.fromTo('#hk-s' + (i + 1), { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power2.out' }, W[i])
+      }
+      tl.fromTo('#hk-x1', { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: 'power3.out' }, W[3] + 0.45)
+      tl.fromTo('#hk-x2', { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: 'power3.out' }, W[4] + 0.4)
+      tl.to('#hk-same', { opacity: 0, x: -220, filter: 'blur(14px)', duration: 0.24, ease: 'power3.in' }, 11.62)
+      tl.to('#hk-cv', { opacity: 0, duration: 0.24, ease: 'power3.in' }, 11.62)
+      // real voice spectrum
+      const cv = document.getElementById('hk-cv')
+      const amberAt = (t) => (t > G[1] - 0.2 && t < G[2] - 0.2) || (t > G[3] - 0.2 && t < G[4] - 0.2)
+      tl.to({ p: 0 }, { p: 1, duration: 11.9, ease: 'none', onUpdate() {
+        const t = tl.time()
+        VP.bars(cv, OFF + t, { color: amberAt(t) ? '#1d1208' : '#f2994a', count: 72, gain: 1.15, minH: 10 })
+      } }, 0)
+      window.__timelines['hook'] = tl
+    })()
+  </script>
+</template>

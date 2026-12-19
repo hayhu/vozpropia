@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #121214; overflow: hidden; font-family: 'Archivo Black', sans-serif; color: #ecebe8; }
+    #tn-head { position: absolute; left: 150px; top: 130px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 60px; color: #a8a6a1; }
+    #tn-head b { color: #ecebe8; }
+    .tn-row { position: absolute; left: 150px; font-size: 150px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+    .tn-row .tn-x { position: absolute; left: -12px; right: -12px; top: 50%; height: 20px; margin-top: -6px; background: #f07272; border-radius: 10px; transform-origin: 0 50%; }
+    #tn-r1 { top: 290px; } #tn-r2 { top: 520px; } #tn-r3 { top: 750px; }
+    .tn-in { display: inline-block; position: relative; }
+  </style>
+  <div id="root" data-composition-id="tension" data-width="1920" data-height="1080">
+    <div id="tn-head">Hasta hoy, clonar una voz era…</div>
+    <div class="tn-row" id="tn-r1"><span class="tn-in" id="tn-t1">Subirla a internet.<i class="tn-x" id="tn-x1"></i></span></div>
+    <div class="tn-row" id="tn-r2"><span class="tn-in" id="tn-t2">Pagar cada mes.<i class="tn-x" id="tn-x2"></i></span></div>
+    <div class="tn-row" id="tn-r3"><span class="tn-in" id="tn-t3">Perder el control.<i class="tn-x" id="tn-x3"></i></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true })
+      const T = [0.4, 2.26, 3.38, 4.3] // head, row1, row2, row3 (local s)
+      gsap.set('.tn-x', { scaleX: 0 })
+      tl.fromTo('#tn-head', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' }, T[0])
+      ;['#tn-t1', '#tn-t2', '#tn-t3'].forEach((id, i) => {
+        const a = T[i + 1]
+        tl.fromTo(id, { opacity: 0, x: 120, filter: 'blur(14px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, a - 0.08)
+        tl.fromTo('#tn-x' + (i + 1), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: 'power3.out' }, a + 0.55)
+        tl.to(id, { color: '#5c5a57', duration: 0.2, ease: 'power2.out' }, a + 0.6)
+        // glitch kick on the strike: a 3-frame RGB split and jolt
+        tl.fromTo(id, { textShadow: '0px 0 rgba(240,114,114,0), 0px 0 rgba(143,179,240,0)' }, { textShadow: '-10px 0 rgba(240,114,114,.9), 10px 0 rgba(143,179,240,.9)', duration: 0.05, ease: 'none' }, a + 0.56)
+        tl.to(id, { textShadow: '0px 0 rgba(240,114,114,0), 0px 0 rgba(143,179,240,0)', duration: 0.07, ease: 'none' }, a + 0.61)
+      })
+      // exit: everything collapses into the centre line, which the next scene's flood opens from
+      tl.to('#tn-head, .tn-row', { opacity: 0, scaleY: 0.2, filter: 'blur(12px)', duration: 0.22, ease: 'power3.in', stagger: 0.03 }, 5.45)
+      window.__timelines['tension'] = tl
+    })()
+  </script>
+</template>

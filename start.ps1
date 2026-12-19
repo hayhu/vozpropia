@@ -20,7 +20,7 @@ function Test-Url($url) {
 }
 # Cualquier respuesta HTTP (incluido 503 "arrancando") significa que el proceso ya escucha.
 function Test-Listening($url) {
-  try { $null = Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 $url; return $true }
+  try { $null = Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 $url; return $true }
   catch { return ($null -ne $_.Exception.Response) }
 }
 
@@ -39,7 +39,8 @@ if (Test-Listening "$engineUrl/health") {
 }
 
 $appUrl = "http://127.0.0.1:$Port"
-if (Test-Url "$appUrl/api/info") {
+# Se comprueba la raíz (no /api/info, que consulta al motor y puede tardar si está caído).
+if (Test-Listening "$appUrl/") {
   Write-Host "VozPropia ya en marcha en $appUrl"
 } else {
   Write-Host 'Arrancando VozPropia...'

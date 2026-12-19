@@ -1,0 +1,10 @@
+node_modules/
+.media/
+.hyperframes/
+renders/
+work/
+assets/screens/*.png
+assets/music/
+assets/sfx/
+.thumbnails/
+.waveform-cache/

@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #121214; overflow: hidden; font-family: 'Archivo Black', sans-serif; color: #ecebe8; }
+    #tw-win { position: absolute; left: 980px; top: 120px; width: 820px; height: 840px; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 4px #f2994a, 0 40px 80px -30px rgba(0,0,0,.8); }
+    #tw-plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #tw-plate img { width: 1920px; height: 1080px; display: block; }
+    #tw-k { position: absolute; left: 150px; top: 200px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 60px; color: #f2994a; }
+    #tw-t { position: absolute; left: 150px; top: 300px; width: 780px; font-size: 104px; line-height: 1.04; letter-spacing: -0.01em; }
+    #tw-t span { display: inline-block; margin-right: 0.22em; }
+    #tw-t .tw-a { color: #f2994a; }
+  </style>
+  <div id="root" data-composition-id="twist" data-width="1920" data-height="1080">
+    <div id="tw-win" data-layout-allow-overflow><div id="tw-plate"><img src="assets/screens/voices.png" alt="" /></div></div>
+    <div id="tw-k">Por cierto…</div>
+    <div id="tw-t"><span>esta</span><span>narración</span><span>también</span><span>la</span><span>ha</span><span>creado</span><span class="tw-a">VozPropia.</span></div>
+  </div>
+  <script>
+    (function () {
+      const OFF = 76.6
+      const tl = gsap.timeline({ paused: true })
+      const ws = [...document.querySelectorAll('#tw-t span')]
+      const all = ['Por', 'cierto:', ...ws.map((s) => s.textContent)]
+      const at = VP.words('n20', all)
+      tl.fromTo('#tw-k', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16 }, at[0] - OFF - 0.05)
+      ws.forEach((s, k) => tl.fromTo(s, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13 }, at[k + 2] - OFF - 0.04))
+      // the narrator's own voice card in the real library
+      const cam = (cx, cy, s) => VP.cam(cx, cy, s, 410, 420)
+      tl.fromTo('#tw-win', { opacity: 0, x: 220, filter: 'blur(16px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out' }, 0.05)
+      tl.set('#tw-plate', cam(600, 380, 1.2), 0)
+      tl.to('#tw-plate', { ...cam(597, 330, 2.1), duration: 1.0, ease: 'power2.inOut' }, 0.6)
+      tl.to('#tw-t, #tw-k, #tw-win', { opacity: 0, filter: 'blur(12px)', duration: 0.22, ease: 'power3.in' }, 4.45)
+      window.__timelines['twist'] = tl
+    })()
+  </script>
+</template>

@@ -1,0 +1,170 @@
+{
+ "n01": {
+  "lang": "spanish",
+  "text": "Hola.",
+  "seed": 11,
+  "dur": 1.18,
+  "match": 1.0,
+  "heard": "Hola."
+ },
+ "n02": {
+  "lang": "english",
+  "text": "Hello.",
+  "seed": 11,
+  "dur": 1.26,
+  "match": 1.0,
+  "heard": "Hello."
+ },
+ "n03": {
+  "lang": "french",
+  "text": "Bonjour.",
+  "seed": 11,
+  "dur": 1.13,
+  "match": 1.0,
+  "heard": "Bonjour!"
+ },
+ "n04": {
+  "lang": "japanese",
+  "text": "こんにちは。",
+  "seed": 11,
+  "dur": 1.48,
+  "match": 0.0,
+  "heard": "Konnichiwa."
+ },
+ "n05": {
+  "lang": "german",
+  "text": "Guten Tag!",
+  "seed": 11,
+  "dur": 1.43,
+  "match": 1.0,
+  "heard": "Guten Tag."
+ },
+ "n06": {
+  "lang": "spanish",
+  "text": "Es la misma voz. Sin estudio. Sin nube. Solo un ordenador normal.",
+  "seed": 31,
+  "dur": 3.35,
+  "match": 1.0,
+  "heard": "Es la misma voz, sin estudio, sin nube, solo un ordenador normal."
+ },
+ "n07": {
+  "lang": "spanish",
+  "text": "Hasta hoy, clonar una voz significaba subirla a internet, pagar cada mes, y perder el control.",
+  "seed": 11,
+  "dur": 4.97,
+  "match": 1.0,
+  "heard": "Hasta hoy clonar una voz significaba subirla a internet, pagar cada mes y perder el control."
+ },
+ "n08": {
+  "lang": "spanish",
+  "text": "Esto es VozPropia.",
+  "seed": 11,
+  "dur": 1.31,
+  "match": 0.971,
+  "heard": "Esto es voz propia."
+ },
+ "n09": {
+  "lang": "spanish",
+  "text": "Clona tu voz en español, y hazla hablar en más de seiscientos idiomas. Todo, en tu propio ordenador.",
+  "seed": 11,
+  "dur": 5.26,
+  "match": 0.924,
+  "heard": "Clona tu voz en español y hazla hablar en más de 600 idiomas. Todo en tu propio ordenador."
+ },
+ "n10": {
+  "lang": "spanish",
+  "text": "Primero, el permiso: tu voz, o una voz autorizada. Queda registrado.",
+  "seed": 11,
+  "dur": 3.7,
+  "match": 1.0,
+  "heard": "Primero el permiso, tu voz o una voz autorizada, queda registrado."
+ },
+ "n11": {
+  "lang": "spanish",
+  "text": "Después, graba quince segundos leyendo un texto.",
+  "seed": 11,
+  "dur": 2.67,
+  "match": 0.909,
+  "heard": "Después graba 15 segundos leyendo un texto."
+ },
+ "n12": {
+  "lang": "spanish",
+  "text": "VozPropia analiza la muestra al instante. Si algo falla, te dice cómo arreglarlo.",
+  "seed": 11,
+  "dur": 4.56,
+  "match": 0.994,
+  "heard": "Voz propia analiza la muestra al instante. Si algo falla, te dice cómo arreglarlo."
+ },
+ "n13": {
+  "lang": "spanish",
+  "text": "Elige el idioma de salida, y escribe lo que quieras decir.",
+  "seed": 11,
+  "dur": 3.23,
+  "match": 1.0,
+  "heard": "Elige el idioma de salida y escribe lo que quieras decir."
+ },
+ "n14": {
+  "lang": "spanish",
+  "text": "Pulsa generar. Escucha. Descarga.",
+  "seed": 11,
+  "dur": 1.75,
+  "match": 1.0,
+  "heard": "Pulsa generar escucha descarga."
+ },
+ "n15": {
+  "lang": "english",
+  "text": "This is my voice, now speaking English.",
+  "seed": 11,
+  "dur": 2.02,
+  "match": 1.0,
+  "heard": "This is my voice, now speaking English."
+ },
+ "n16": {
+  "lang": "french",
+  "text": "Et maintenant, je parle français.",
+  "seed": 11,
+  "dur": 1.58,
+  "match": 1.0,
+  "heard": "Et maintenant, je parle français."
+ },
+ "n17": {
+  "lang": "japanese",
+  "text": "そして今、日本語で話しています。",
+  "seed": 11,
+  "dur": 2.15,
+  "match": 0.0,
+  "heard": "Sosteima Nihongo de Hanasteimas."
+ },
+ "n18": {
+  "lang": "spanish",
+  "text": "¿Y si tu ordenador no tiene tarjeta gráfica?",
+  "seed": 11,
+  "dur": 2.49,
+  "match": 1.0,
+  "heard": "Y si tu ordenador no tiene tarjeta gráfica."
+ },
+ "n19": {
+  "lang": "spanish",
+  "text": "No pasa nada. VozPropia funciona solo con el procesador. Tarda un poco más, pero funciona.",
+  "seed": 11,
+  "dur": 4.88,
+  "match": 0.994,
+  "heard": "No pasa nada. Voz propia funciona solo con el procesador. Tarda un poco más, pero funciona."
+ },
+ "n20": {
+  "lang": "spanish",
+  "text": "Por cierto: esta narración también la ha creado VozPropia.",
+  "seed": 11,
+  "dur": 3.29,
+  "match": 0.991,
+  "heard": "Por cierto, esta narración también la ha creado voz propia."
+ },
+ "n21": {
+  "lang": "spanish",
+  "text": "Tu voz. Tus palabras. Tu ordenador.",
+  "seed": 11,
+  "dur": 1.92,
+  "match": 1.0,
+  "heard": "Tu voz, tus palabras, tu ordenador."
+ }
+}

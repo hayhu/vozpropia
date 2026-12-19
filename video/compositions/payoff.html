@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #121214; overflow: hidden; font-family: 'Archivo Black', sans-serif; }
+    .po-g { position: absolute; inset: 0; }
+    #po-g2 { background: #f2994a; } #po-g3 { background: #ecebe8; }
+    .po-lab { position: absolute; left: 150px; top: 150px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 54px; }
+    .po-big { position: absolute; left: 150px; top: 250px; width: 1660px; font-size: 140px; line-height: 1.04; letter-spacing: -0.02em; }
+    .po-big span { display: inline-block; margin-right: 0.22em; }
+    .po-es { position: absolute; left: 150px; top: 745px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 46px; }
+    .po-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 140px; }
+    #po-g1 { color: #ecebe8; } #po-g1 .po-lab { color: #f2994a; } #po-g1 .po-es { color: #a8a6a1; }
+    #po-g2, #po-g3 { color: #1d1208; } #po-g2 .po-es, #po-g3 .po-es { color: #4a3420; }
+    #po-cv { position: absolute; left: 0; top: 840px; width: 1920px; height: 200px; }
+  </style>
+  <div id="root" data-composition-id="payoff" data-width="1920" data-height="1080">
+    <div class="po-g" id="po-g1">
+      <div class="po-lab">La misma voz, ahora en inglés</div>
+      <div class="po-big"><span>This</span><span>is</span><span>my</span><span style="color:#f2994a">voice,</span><span>now</span><span>speaking</span><span>English.</span></div>
+      <div class="po-es">«Esta es mi voz, ahora hablando inglés.»</div>
+    </div>
+    <div class="po-g" id="po-g2">
+      <div class="po-lab">…en francés</div>
+      <div class="po-big"><span>Et</span><span>maintenant,</span><span>je</span><span>parle</span><span>français.</span></div>
+      <div class="po-es">«Y ahora hablo francés.»</div>
+    </div>
+    <div class="po-g" id="po-g3">
+      <div class="po-lab">…y en japonés</div>
+      <div class="po-big po-jp"><span>そして今、</span><span>日本語で</span><span>話しています。</span></div>
+      <div class="po-es">«Y ahora estoy hablando en japonés.»</div>
+    </div>
+    <canvas id="po-cv" width="1920" height="200"></canvas>
+  </div>
+  <script>
+    (function () {
+      const OFF = 44.3
+      const tl = gsap.timeline({ paused: true })
+      const L = [['#po-g1', 'n15'], ['#po-g2', 'n16'], ['#po-g3', 'n17']]
+      const starts = L.map(([, id]) => ((window.VP_SPANS || {})[id] || [OFF])[0] - OFF)
+      gsap.set('#po-g2, #po-g3', { clipPath: 'inset(0 0 0 100%)' })
+      L.forEach(([g, id], i) => {
+        const spans = [...document.querySelectorAll(g + ' .po-big span')]
+        const at = VP.words(id, spans.map((s) => s.textContent))
+        spans.forEach((s, k) => {
+          tl.fromTo(s, { opacity: 0.1, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power2.out' }, at[k] - OFF - 0.04)
+        })
+        tl.fromTo(g + ' .po-lab', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, starts[i] - 0.3)
+        tl.fromTo(g + ' .po-es', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, starts[i] - 0.1)
+        if (i > 0) {
+          tl.fromTo(g, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.32, ease: 'power3.inOut' }, starts[i] - 0.45)
+          tl.set(L[i - 1][0], { opacity: 0 }, starts[i] - 0.12)
+        }
+      })
+      const cv = document.getElementById('po-cv')
+      tl.to({ p: 0 }, { p: 1, duration: 7.9, ease: 'none', onUpdate() {
+        const t = tl.time()
+        const c = t < starts[1] - 0.3 ? '#f2994a' : '#1d1208'
+        VP.bars(cv, OFF + t, { color: c, count: 96, gain: 1.2, minH: 8 })
+      } }, 0)
+      tl.to('#po-g3', { opacity: 0, filter: 'blur(12px)', duration: 0.22, ease: 'power3.in' }, 7.65)
+      tl.to('#po-cv', { opacity: 0, duration: 0.22, ease: 'power3.in' }, 7.65)
+      window.__timelines['payoff'] = tl
+    })()
+  </script>
+</template>

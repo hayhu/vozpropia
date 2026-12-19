@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f2994a; overflow: hidden; font-family: 'Archivo Black', sans-serif; color: #1d1208; }
+    .cl-w { position: absolute; left: 150px; font-size: 200px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+    #cl-w1 { top: 130px; } #cl-w2 { top: 400px; } #cl-w3 { top: 670px; }
+    #cl-end { position: absolute; inset: 0; background: #121214; }
+    #cl-logo { position: absolute; left: 300px; top: 330px; width: 330px; height: 330px; }
+    .cl-bar { position: absolute; width: 46px; border-radius: 23px; background: #f2994a; }
+    #cl-name { position: absolute; left: 690px; top: 370px; font-size: 210px; line-height: 1; letter-spacing: -0.03em; color: #ecebe8; white-space: nowrap; }
+    #cl-line { position: absolute; left: 300px; top: 720px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 52px; color: #ecebe8; }
+    #cl-line2 { position: absolute; left: 300px; top: 800px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 38px; color: #a8a6a1; }
+  </style>
+  <div id="root" data-composition-id="claim" data-width="1920" data-height="1080">
+    <div class="cl-w" id="cl-w1">Tu voz.</div>
+    <div class="cl-w" id="cl-w2">Tus palabras.</div>
+    <div class="cl-w" id="cl-w3">Tu ordenador.</div>
+    <div id="cl-end">
+      <div id="cl-logo">
+        <i class="cl-bar" id="cl-b1" style="left:16px;top:116px;height:99px"></i>
+        <i class="cl-bar" id="cl-b2" style="left:99px;top:50px;height:231px"></i>
+        <i class="cl-bar" id="cl-b3" style="left:181px;top:0px;height:330px"></i>
+        <i class="cl-bar" id="cl-b4" style="left:264px;top:83px;height:165px"></i>
+      </div>
+      <div id="cl-name">VozPropia</div>
+      <div id="cl-line">Clona tu voz en español. Hazla hablar en +600 idiomas.</div>
+      <div id="cl-line2">Local · también sin GPU · solo voces propias o autorizadas</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const OFF = 81.3
+      const tl = gsap.timeline({ paused: true })
+      const at = VP.words('n21', ['Tu', 'voz,', 'tus', 'palabras,', 'tu', 'ordenador.'])
+      ;[[0, '#cl-w1'], [2, '#cl-w2'], [4, '#cl-w3']].forEach(([k, id]) => {
+        tl.fromTo(id, { opacity: 0, scale: 1.18, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'expo.out' }, at[k] - OFF - 0.06)
+      })
+      // end card: an iris opens from the last word onto the brand
+      tl.set('.cl-w', { opacity: 0 }, 3.72)
+      tl.fromTo('#cl-end', { clipPath: 'circle(0% at 30% 72%)' }, { clipPath: 'circle(130% at 30% 72%)', duration: 0.5, ease: 'power3.inOut' }, 3.2)
+      ;['#cl-b1', '#cl-b2', '#cl-b3', '#cl-b4'].forEach((id, i) => tl.fromTo(id, { scaleY: 0.05 }, { scaleY: 1, duration: 0.7, ease: 'elastic.out(1, 0.55)' }, 3.5 + 0.05 * i))
+      tl.fromTo('#cl-name', { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' }, 3.75)
+      tl.fromTo('#cl-line', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.1)
+      tl.fromTo('#cl-line2', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.3)
+      tl.to('#cl-end', { opacity: 0, filter: 'blur(14px)', duration: 0.15, ease: 'power3.in' }, 7.55)
+      window.__timelines['claim'] = tl
+    })()
+  </script>
+</template>
